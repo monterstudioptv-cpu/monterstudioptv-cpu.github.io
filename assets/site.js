@@ -23,6 +23,7 @@
     screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>',
+    send: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
   };
   const svg = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
   window.PTV_ICON = svg;
@@ -134,24 +135,107 @@
   /* ---------- Nút Zalo, Tải, sao chép ---------- */
   const thisApp = APPS.find((a) => a.id === document.body.dataset.app);
   $$('.js-zalo').forEach((a) => Object.assign(a, { href: SITE.zalo, target: '_blank', rel: 'noopener' }));
+  const toast = Object.assign(document.createElement('div'), { className: 'toast', role: 'status' });
+  document.body.appendChild(toast);
+  const say = (text, ms) => {
+    toast.textContent = text;
+    toast.classList.add('on');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => toast.classList.remove('on'), ms || 1800);
+  };
+  // Báo analytics.js (GA4 / Pixel, chỉ chạy khi khách đã Đồng ý) một sự kiện không phải lượt bấm link
+  const track = (name) => document.dispatchEvent(new CustomEvent('ptv:track', { detail: { name } }));
+
+  // Nguồn khách (utm_* từ quảng cáo / bài đăng): nhớ trong phiên để đi từ trang chủ sang trang app vẫn giữ.
+  // Không có utm thì đoán theo trang trước (Google, Facebook, Zalo…). Không phải dữ liệu cá nhân.
+  const utm = (() => {
+    const q = new URLSearchParams(location.search);
+    let u = null;
+    if (q.get('utm_source')) u = { s: q.get('utm_source'), m: q.get('utm_medium') || '', c: q.get('utm_campaign') || '', a: q.get('utm_content') || '' };
+    try {
+      if (u) sessionStorage.setItem('ptv-utm', JSON.stringify(u));
+      else u = JSON.parse(sessionStorage.getItem('ptv-utm') || 'null');
+    } catch (_) {}
+    if (u) return u;
+    let host = '';
+    try {
+      host = document.referrer ? new URL(document.referrer).hostname : '';
+    } catch (_) {}
+    if (!host || host === location.hostname) return { s: '', m: '', c: '', a: '' };
+    const known = [['google', 'google'], ['facebook', 'facebook'], ['fb.', 'facebook'], ['zalo', 'zalo'], ['tiktok', 'tiktok'], ['youtube', 'youtube'], ['bing', 'bing'], ['coccoc', 'coccoc']].find(([k]) => host.includes(k));
+    return { s: known ? known[1] : 'web-khac', m: 'gioi-thieu', c: '', a: '' };
+  })();
+  const utmQuery = () => {
+    const p = new URLSearchParams();
+    [['utm_source', 's'], ['utm_medium', 'm'], ['utm_campaign', 'c'], ['utm_content', 'a']].forEach(([k, v]) => utm[v] && p.set(k, utm[v]));
+    return p.toString();
+  };
+
+  // Máy tính Windows mới chạy được bộ cài; điện thoại / Mac thì nút Tải thành "Gửi link về máy tính"
+  const ua = navigator.userAgent;
+  const onWindows = /Windows NT/i.test(ua) && !/Windows Phone|Mobile/i.test(ua);
+  const dlApp = thisApp && thisApp.id === 'ptv-studio' ? 'studio' : 'sound';
+  // Đếm lượt bấm Tải theo nguồn trên máy chủ mây (chỉ số đếm, không IP, không cookie); link Tải vẫn trỏ thẳng GitHub
+  const countDownload = () => {
+    if (!SITE.dlCounter || !navigator.sendBeacon) return;
+    const p = new URLSearchParams({ app: dlApp, s: utm.s, m: utm.m, c: utm.c, a: utm.a });
+    try {
+      navigator.sendBeacon(SITE.dlCounter + '?' + p, '');
+    } catch (_) {}
+  };
+  // Link gửi về máy tính: trang này + nguồn đang có, mở trên máy tính vẫn tính đúng quảng cáo
+  const pageLink = () => location.origin + location.pathname + (utmQuery() ? '?' + utmQuery() : '');
+  async function sendToComputer(e) {
+    e.preventDefault();
+    track('gui_link_may_tinh');
+    const name = (thisApp && thisApp.name) || 'PTV';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: name + ' · dùng thử 30 ngày', text: name + ' chạy trên máy tính Windows 10/11. Mở link này trên máy tính để tải:', url: pageLink() });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(pageLink());
+      say('Đã chép link. Dán vào Zalo "Cloud của tôi" rồi mở trên máy tính.', 4000);
+    } catch (_) {
+      say('Mở trang này trên máy tính Windows để tải: ' + location.hostname + location.pathname, 6000);
+    }
+  }
+
   $$('.js-dl').forEach((a) => {
     const url = (thisApp && thisApp.download) || '';
     a.href = url || SITE.zalo;
-    if (!url) Object.assign(a, { target: '_blank', rel: 'noopener', title: 'Nhắn Zalo để nhận link tải' });
+    if (!url) return Object.assign(a, { target: '_blank', rel: 'noopener', title: 'Nhắn Zalo để nhận link tải' });
+    if (onWindows) {
+      a.dataset.dlApp = thisApp.id;
+      a.addEventListener('click', countDownload);
+      return;
+    }
+    a.innerHTML = svg('send') + 'Gửi link về máy tính';
+    a.title = 'Phần mềm chạy trên máy tính Windows 10/11';
+    a.addEventListener('click', sendToComputer);
   });
-  const toast = Object.assign(document.createElement('div'), { className: 'toast', role: 'status' });
-  document.body.appendChild(toast);
+  // Trên điện thoại: dưới nút Tải đầu trang, nói rõ chạy trên máy tính, kèm đường nhận link qua Zalo
+  if (!onWindows && thisApp && thisApp.download)
+    $$('.hero .acts').forEach((box) => {
+      if (!$('.js-dl', box)) return;
+      const p = document.createElement('p');
+      p.className = 'dl-bridge';
+      p.innerHTML = `Phần mềm chạy trên <b>máy tính Windows 10/11</b>. Đang xem trên điện thoại? Gửi link về máy tính, hoặc <a class="js-zalo" href="${SITE.zalo}" target="_blank" rel="noopener">nhắn Zalo ${SITE.zaloText}</a> để nhận link tải.`;
+      box.after(p);
+    });
+
   $$('[data-copy]').forEach((b) =>
     b.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(b.dataset.copy);
-        toast.textContent = 'Đã sao chép ' + b.dataset.copy;
+        say('Đã sao chép ' + b.dataset.copy);
       } catch {
-        toast.textContent = 'Không sao chép được, hãy chọn và chép tay';
+        say('Không sao chép được, hãy chọn và chép tay');
       }
-      toast.classList.add('on');
-      clearTimeout(toast.t);
-      toast.t = setTimeout(() => toast.classList.remove('on'), 1800);
     })
   );
   $$('[data-icon]').forEach((el) => (el.outerHTML = svg(el.dataset.icon)));

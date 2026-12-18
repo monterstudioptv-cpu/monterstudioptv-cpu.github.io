@@ -6,7 +6,7 @@
 <title>Hỗ trợ · PTV</title>
 <meta name="description" content="Mua và kích hoạt key, chính sách đổi máy và hoàn tiền, hỏi đáp chung cho các ứng dụng PTV.">
 <link rel="icon" href="../assets/img/esc-icon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261218a">
 <style>
 .page{display:grid;grid-template-columns:220px 1fr;gap:56px;padding-top:64px}
 .toc{position:sticky;top:96px;align-self:start;display:grid;gap:2px}
@@ -71,8 +71,8 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
         <li><span><b>Dùng thử trước.</b> Cài ứng dụng trên đúng máy sẽ chạy show. Bản dùng thử đủ tính năng.</span></li>
         <li><span><b>Lấy mã máy.</b> Trong ứng dụng, mở mục Bản quyền, bấm nút sao chép. Đừng gõ tay, vì dễ nhầm chữ O với số 0.</span></li>
         <li><span><b>Chọn gói và chuyển khoản.</b> Trang Ủng hộ trong ứng dụng có QR điền sẵn số tiền và nội dung. Chuyển tay thì ghi nội dung <span class="mono">PTV &lt;chữ gói&gt; &lt;mã máy&gt;</span>. PTV Studio: QR nằm ở mục Mua bản quyền, nội dung <span class="mono">PTS &lt;chữ gói&gt; &lt;mã máy&gt;</span>.</span></li>
-        <li><span><b>Gửi mã máy qua Zalo.</b> Nút “Gửi mã máy qua Zalo” trong ứng dụng đã chép sẵn nội dung, chỉ cần dán và gửi.</span></li>
-        <li><span><b>Dán key và bấm Kích hoạt.</b> Key đến trong khoảng 15 phút giờ hành chính. Thấy dòng “Bản quyền hợp lệ” (PTV Studio: “Đã có bản quyền”) là xong.</span></li>
+        <li><span><b>PTVEventSoundControl tự kích hoạt.</b> Máy có mạng thì tiền về vài giây là app tự nhận key, thấy dòng “Bản quyền hợp lệ” là xong. Quá 15 phút chưa thấy, nhắn Zalo kèm mã máy.</span></li>
+        <li><span><b>PTV Studio: gửi mã máy qua Zalo, dán key và bấm Kích hoạt.</b> Nút “Gửi mã máy qua Zalo” trong ứng dụng đã chép sẵn nội dung. Key đến trong khoảng 15 phút giờ hành chính, thấy dòng “Đã có bản quyền” là xong.</span></li>
       </ol>
       <div class="box">
         <div><span class="k">Ngân hàng</span><span class="v">MB Bank</span></div>
@@ -100,7 +100,7 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
         <tr><th>Gia hạn sớm</th><td>Hạn mới tính nối tiếp từ ngày hết hạn cũ, không mất ngày nào.</td></tr>
         <tr><th>Cập nhật</th><td>Mọi bản mới trong thời hạn gói đều miễn phí.</td></tr>
         <tr><th>Hóa đơn</th><td>Hiện chưa xuất hóa đơn VAT. Có thể gửi xác nhận thanh toán kèm thông tin key.</td></tr>
-        <tr><th>Đếm lượt xem web</th><td>Web dùng Google Analytics để đếm lượt xem và lượt bấm tải, chỉ khi bạn bấm Đồng ý ở dòng hỏi cuối trang. Không lấy tên hay số điện thoại. <button type="button" class="btn btn-sm" data-ga-reset hidden>Chọn lại</button></td></tr>
+        <tr><th>Đếm lượt xem web</th><td>Web dùng Google Analytics, và khi chạy quảng cáo thì thêm Meta Pixel (Facebook) và TikTok Pixel, để đếm lượt xem, lượt bấm tải và đo hiệu quả quảng cáo. Các công cụ này chỉ chạy khi bạn bấm Đồng ý ở dòng hỏi cuối trang. Không lấy tên hay số điện thoại. Riêng nút Tải gửi về máy chủ PTV một lượt đếm theo nguồn quảng cáo: chỉ là con số, không lưu địa chỉ IP, không đặt cookie. <button type="button" class="btn btn-sm" data-ga-reset hidden>Chọn lại</button></td></tr>
       </table>
     </div>
 
@@ -122,8 +122,8 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
 </main>
 
 <footer id="foot"></footer>
-<script src="../assets/apps.js"></script>
-<script src="../assets/site.js"></script>
-<script src="../assets/analytics.js"></script>
+<script src="../assets/apps.js?v=20261218a"></script>
+<script src="../assets/site.js?v=20261218a"></script>
+<script src="../assets/analytics.js?v=20261218a"></script>
 </body>
 </html>

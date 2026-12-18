@@ -17,6 +17,12 @@ window.PTV_SITE = {
   city: 'Nha Trang',
   // Mã đo lường Google Analytics 4 (dạng G-XXXXXXXXXX). Để trống: web không đo lượt xem, không hỏi khách.
   ga: 'G-D36M072XBF',
+  // Mã Meta Pixel (dãy số, Events Manager) và TikTok Pixel (chữ + số, Events Manager của TikTok) để đo quảng cáo.
+  // Để trống: không tải. Điền vào thì khách đã Đồng ý trước đây sẽ được hỏi lại (thêm công cụ mới).
+  fbPixel: '',
+  ttPixel: '',
+  // Máy chủ mây đếm lượt bấm Tải theo nguồn quảng cáo (utm_*): chỉ số đếm, không IP, không cookie. Để trống: không đếm.
+  dlCounter: 'https://ptv-license.monterstudio-ptv.workers.dev/tai',
 };
 
 window.PTV_GROUPS = [
@@ -33,7 +39,7 @@ window.PTV_APPS = [
     short: 'Event Sound Control',
     line: 'Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO.',
     status: 'live',
-    version: '4.2',
+    version: '4.3',
     platform: 'Windows 10/11',
     group: 'am-thanh',
     icon: 'assets/img/esc-icon.png',

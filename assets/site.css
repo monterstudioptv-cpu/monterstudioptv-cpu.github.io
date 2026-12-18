@@ -99,6 +99,11 @@ section{padding:112px 0 0;scroll-margin-top:24px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--s3);border:1px solid var(--line2);border-left:3px solid var(--amber);padding:10px 16px;border-radius:8px;font-size:14px;transition:.2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast{max-width:calc(100vw - 32px)}
+/* Điện thoại: phần mềm chạy trên máy tính Windows, nút Tải thành "Gửi link về máy tính" */
+.dl-bridge{margin:14px 0 0;max-width:560px;font-size:14px;line-height:1.55;color:var(--text2)}
+.dl-bridge b{color:var(--text)}
+.dl-bridge a{color:var(--amber)}
 
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
