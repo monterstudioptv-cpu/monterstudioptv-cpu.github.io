@@ -175,7 +175,7 @@
     const names = TOOLS.map((t) => NAMES[t]);
     const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' và ' + names[names.length - 1] : names[0];
     bar.innerHTML =
-      `<p>Web dùng ${list} để đếm lượt xem, lượt bấm tải${FB || TT ? ' và đo hiệu quả quảng cáo' : ''}. Không lấy tên hay số điện thoại của bạn.</p>` +
+      `<p>Web dùng ${list} để đếm lượt xem${FB || TT ? ', lượt bấm tải và đo hiệu quả quảng cáo' : ' và lượt bấm tải'}. Không lấy tên hay số điện thoại của bạn.</p>` +
       '<div class="ga-btns"><button type="button" class="btn btn-go ga-yes">Đồng ý</button><button type="button" class="btn ga-no">Không</button></div>';
     document.body.appendChild(bar);
     bar.querySelector('.ga-yes').addEventListener('click', () => choose('yes:' + TOOLS.join(',')));
