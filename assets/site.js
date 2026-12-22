@@ -85,6 +85,7 @@
         <div><h5>Hỗ trợ</h5><ul>
           <li><a href="${ROOT}ho-tro/#kich-hoat">Mua và kích hoạt key</a></li>
           <li><a href="${ROOT}ho-tro/#chinh-sach">Chính sách</a></li>
+          <li><a href="${ROOT}dieu-khoan/">Điều khoản và quyền riêng tư</a></li>
           <li><a href="${ROOT}ho-tro/#hoi-dap">Hỏi đáp</a></li></ul></div>
         <div><h5>Liên hệ</h5><ul>
           <li><a class="js-zalo" href="#">Zalo ${SITE.zaloText}</a></li>

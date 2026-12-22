@@ -6,7 +6,7 @@
 <title>Hỗ trợ · PTV</title>
 <meta name="description" content="Mua và kích hoạt key, chính sách đổi máy và hoàn tiền, hỏi đáp chung cho các ứng dụng PTV.">
 <link rel="icon" href="../assets/img/esc-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=20261218a">
+<link rel="stylesheet" href="../assets/site.css?v=20261223a">
 <style>
 .page{display:grid;grid-template-columns:220px 1fr;gap:56px;padding-top:64px}
 .toc{position:sticky;top:96px;align-self:start;display:grid;gap:2px}
@@ -84,7 +84,7 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
     <div class="blk" id="loi-key">
       <h2>Key báo lỗi</h2>
       <div class="err">
-        <div><b>“Key không đúng máy này”</b><span>Mã máy gửi đi bị sai, hoặc máy vừa cài lại Windows, thay bo mạch (PTVEventSoundControl: cả khi nâng RAM). Gửi lại mã máy mới để được cấp lại.</span></div>
+        <div><b>“Key không đúng máy này”</b><span>Mã máy gửi đi bị sai, hoặc máy vừa cài lại Windows, thay bo mạch (PTVEventSoundControl trước bản 4.3.2: cả khi nâng RAM, lên Windows 11). Gửi lại mã máy mới để được cấp lại.</span></div>
         <div><b>“Key không hợp lệ”</b><span>Key bị dán thiếu ký tự. Bấm giữ tin nhắn key trên Zalo, chọn Sao chép, dán lại một lần.</span></div>
         <div><b>“Key đã hết hạn”</b><span>Gói đã hết thời hạn. Gia hạn giữ nguyên mã máy, chuyển khoản như lần đầu.</span></div>
         <div><b>Không thấy ô nhập key</b><span>Mở mục Bản quyền ở thanh bên trái của ứng dụng. Ô nhập nằm dưới mã máy. PTV Studio: bấm chữ Dùng thử (hoặc Bản quyền) trên thanh trên cùng, cạnh chữ PTV Studio, chọn mục Bản quyền.</span></div>
@@ -94,12 +94,13 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
     <div class="blk" id="chinh-sach">
       <h2>Chính sách</h2>
       <table>
-        <tr><th>Đổi máy, cài lại Windows, nâng RAM</th><td>Cấp lại key miễn phí, giữ nguyên hạn, 2 lần mỗi năm cho mỗi key.</td></tr>
+        <tr><th>Đổi máy, cài lại Windows</th><td>Cấp lại key miễn phí, giữ nguyên hạn, 2 lần mỗi năm cho mỗi key. PTVEventSoundControl từ bản 4.3.2: nâng RAM hoặc nâng cấp lên Windows 11 không làm mất key.</td></tr>
         <tr><th>Ứng dụng không chạy được trên máy bạn</th><td>Hoàn tiền 100% trong 7 ngày đầu, sau khi đã được hỗ trợ mà vẫn không chạy.</td></tr>
         <tr><th>Dùng trên nhiều máy</th><td>Mỗi máy một key. Từ máy thứ hai giảm 30%.</td></tr>
         <tr><th>Gia hạn sớm</th><td>Hạn mới tính nối tiếp từ ngày hết hạn cũ, không mất ngày nào.</td></tr>
         <tr><th>Cập nhật</th><td>Mọi bản mới trong thời hạn gói đều miễn phí.</td></tr>
         <tr><th>Hóa đơn</th><td>Hiện chưa xuất hóa đơn VAT. Có thể gửi xác nhận thanh toán kèm thông tin key.</td></tr>
+        <tr><th>Ứng dụng gửi gì về máy chủ</th><td>PTVEventSoundControl gửi mã máy, ngày bắt đầu dùng thử và phiên bản, để tính dùng thử và trả key tự động. Nhạc và kịch bản không rời máy bạn. Chi tiết ở <a href="../dieu-khoan/#du-lieu">Điều khoản và quyền riêng tư</a>.</td></tr>
         <tr><th>Đếm lượt xem web</th><td>Web dùng Google Analytics, và khi chạy quảng cáo thì thêm Meta Pixel (Facebook) và TikTok Pixel, để đếm lượt xem, lượt bấm tải và đo hiệu quả quảng cáo. Các công cụ này chỉ chạy khi bạn bấm Đồng ý ở dòng hỏi cuối trang. Không lấy tên hay số điện thoại. Riêng nút Tải gửi về máy chủ PTV một lượt đếm theo nguồn quảng cáo: chỉ là con số, không lưu địa chỉ IP, không đặt cookie. <button type="button" class="btn btn-sm" data-ga-reset hidden>Chọn lại</button></td></tr>
       </table>
     </div>
@@ -122,8 +123,8 @@ tr:first-child th,tr:first-child td{border-top:1px solid var(--line)}
 </main>
 
 <footer id="foot"></footer>
-<script src="../assets/apps.js?v=20261218a"></script>
-<script src="../assets/site.js?v=20261218a"></script>
-<script src="../assets/analytics.js?v=20261218a"></script>
+<script src="../assets/apps.js?v=20261223a"></script>
+<script src="../assets/site.js?v=20261223a"></script>
+<script src="../assets/analytics.js?v=20261223a"></script>
 </body>
 </html>
