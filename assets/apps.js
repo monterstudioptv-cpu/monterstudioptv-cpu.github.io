@@ -39,7 +39,7 @@ window.PTV_APPS = [
     short: 'Event Sound Control',
     line: 'Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO.',
     status: 'live',
-    version: '4.3',
+    version: '4.4',
     platform: 'Windows 10/11',
     group: 'am-thanh',
     icon: 'assets/img/esc-icon.png',
