@@ -241,7 +241,7 @@ dialog.rate[open]{animation:pop .25s cubic-bezier(.2,.7,.2,1)}
   section.band{margin-top:80px;padding:64px 0;scroll-margin-top:84px}
   .rv-wrap{grid-template-columns:1fr}
   .score{position:static}
-  .rv-empty{grid-template-columns:1fr;gap:20px}
+  .rv-empty{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 @media (max-width:520px){
   .rv-list,.two-f{grid-template-columns:1fr}

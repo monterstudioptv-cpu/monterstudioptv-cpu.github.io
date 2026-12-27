@@ -39,12 +39,12 @@ window.PTV_APPS = [
     short: 'Event Sound Control',
     line: 'Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO.',
     status: 'live',
-    version: '4.4.1',
+    version: '4.4.2',
     platform: 'Windows 10/11',
     group: 'am-thanh',
     icon: 'assets/img/esc-icon.png',
     color: '#f0a43a',
-    from: '30k/tháng',
+    from: '15k/tháng',
     trial: '30 ngày',
     // Link cố định trên GitHub Releases (GitHub đếm lượt tải, PTV Key Manager đọc số này): bản mới chỉ cần
     // thay tệp cùng tên bằng dev/tools/release-downloads.mjs của dự án PTV Studio, không phải sửa web
@@ -61,7 +61,7 @@ window.PTV_APPS = [
     group: 'hinh-anh',
     icon: 'apps/ptv-studio/img/ptv-studio-icon.png',
     color: '#e4b344',
-    from: '30k/tháng',
+    from: '15k/tháng',
     trial: '30 ngày',
     // Link cố định trên GitHub Releases như bản âm thanh
     download: 'https://github.com/monterstudioptv-cpu/ptv-downloads/releases/download/tai-ve/PTV-Studio-Setup.exe',
