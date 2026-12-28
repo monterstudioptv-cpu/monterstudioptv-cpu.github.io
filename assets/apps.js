@@ -8,6 +8,7 @@
  *   color     màu nhận diện của app (dùng cho ô biểu tượng, chấm trạng thái)
  *   from      giá thấp nhất để hiện "Từ …" (để trống nếu chưa bán)
  *   download  link tải bộ cài (để trống: nút Tải mở Zalo xin link)
+ *   downloadMac  link tải bản Mac (.dmg), chỉ điền khi app có bản Mac: nút Tải tự đổi theo máy khách đang dùng
  *   group     nhóm hiện ở bộ lọc: 'am-thanh' · 'hinh-anh' · 'san-khau'
  */
 window.PTV_SITE = {
@@ -40,7 +41,7 @@ window.PTV_APPS = [
     line: 'Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO.',
     status: 'live',
     version: '4.5.0',
-    platform: 'Windows 10/11',
+    platform: 'Windows 10/11 · Mac',
     group: 'am-thanh',
     icon: 'assets/img/esc-icon.png',
     color: '#f0a43a',
@@ -49,6 +50,8 @@ window.PTV_APPS = [
     // Link cố định trên GitHub Releases (GitHub đếm lượt tải, PTV Key Manager đọc số này): bản mới chỉ cần
     // thay tệp cùng tên bằng dev/tools/release-downloads.mjs của dự án PTV Studio, không phải sửa web
     download: 'https://github.com/monterstudioptv-cpu/ptv-downloads/releases/download/tai-ve/PTVEventSoundControl-Setup.exe',
+    // Bản Mac: đóng gói bằng "npm run mac" trong dự án app, đưa lên bằng tools/upload-release.mjs
+    downloadMac: 'https://github.com/monterstudioptv-cpu/ptv-downloads/releases/download/tai-ve/PTVEventSoundControl-Mac.dmg',
   },
   {
     id: 'ptv-studio',

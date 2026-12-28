@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PTVEventSoundControl · Phần mềm chạy nhạc sự kiện</title>
-<meta name="description" content="Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO. Chuyển bài chéo, cân âm lượng LUFS, dùng thử miễn phí 30 ngày. Windows 10/11.">
+<meta name="description" content="Chạy nhạc nền, hiệu ứng và kịch bản sự kiện bằng một nút GO. Chuyển bài chéo, cân âm lượng LUFS, dùng thử miễn phí 30 ngày. Có bản cho Windows 10/11 và MacBook.">
 <meta property="og:title" content="PTVEventSoundControl · Chạy nhạc sự kiện bằng một nút GO">
-<meta property="og:description" content="Nhạc nền, hiệu ứng, kịch bản trong một màn hình. Dùng thử 30 ngày, đủ tính năng.">
+<meta property="og:description" content="Nhạc nền, hiệu ứng, kịch bản trong một màn hình. Có bản Windows và Mac, dùng thử 30 ngày, đủ tính năng.">
 <meta property="og:image" content="img/console.png?v=20261227a">
 <link rel="icon" href="../../assets/img/esc-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=20261227a">
@@ -57,6 +57,16 @@
 .copy:hover{color:var(--text);border-color:var(--text2)}
 .memo{color:var(--amber)}
 
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlc{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-card);padding:32px;scroll-margin-top:140px}
+.dlc h3{font-weight:600;font-size:26px;line-height:1.25;margin:0 0 4px}
+.dlc .req{margin:0 0 20px;color:var(--muted);font-size:14px}
+.dlc ol{margin:0 0 28px;padding:0;list-style:none;counter-reset:b;flex:1}
+.dlc li{position:relative;padding:14px 0 14px 36px;border-top:1px solid var(--line);color:var(--text2);font-size:15px}
+.dlc li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:15px;font:500 13px/1.6 var(--mono);color:var(--amber)}
+.dlc li b{color:var(--text);font-weight:500}
+.dlc .btn{align-self:flex-start}
+
 .two{display:grid;grid-template-columns:5fr 7fr;gap:48px}
 .pol{list-style:none;margin:0;padding:0}
 .pol li{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--text2);font-size:15px}
@@ -80,6 +90,8 @@
   .hero .lead{font-size:17px}
   .shot{margin-top:40px}
   .split,.two{grid-template-columns:1fr;gap:28px}
+  .dls{grid-template-columns:1fr}
+  .dlc{padding:24px 20px}
   .feats{grid-template-columns:1fr}
   .feat,.feat:not(:nth-child(3n+1)){padding:24px 0;border-left:0}
   .end{grid-template-columns:1fr;padding:40px 24px;margin-top:80px}
@@ -88,7 +100,7 @@
 @media (max-width:520px){
   .plans,.steps,.bank{grid-template-columns:1fr}
   .bank>div{border-right:0}
-  .acts .btn{width:100%;justify-content:center}
+  .acts .btn,.dlc .btn{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -97,7 +109,7 @@
 <div class="sub">
   <div class="wrap">
     <a class="who" href="#tong-quan"><img src="../../assets/img/esc-icon.png" alt="" width="56" height="56">EventSoundControl</a>
-    <nav><a href="#tinh-nang">Tính năng</a><a href="#bang-gia">Bảng giá</a><a href="#cach-mua">Cách mua</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <nav><a href="#tinh-nang">Tính năng</a><a href="#tai-ve">Tải về</a><a href="#bang-gia">Bảng giá</a><a href="#cach-mua">Cách mua</a><a href="#hoi-dap">Hỏi đáp</a></nav>
     <a class="btn btn-go js-dl" href="#"><span data-icon="dl"></span>Tải dùng thử</a>
   </div>
 </div>
@@ -105,14 +117,14 @@
 <main>
 <section class="hero" id="tong-quan" style="padding-top:88px">
   <div class="wrap">
-    <span class="tape">Phần mềm chạy nhạc sự kiện · Windows</span>
+    <span class="tape">Phần mềm chạy nhạc sự kiện · Windows và Mac</span>
     <h1>Chạy nhạc cả buổi sự kiện bằng một nút GO</h1>
     <p class="lead">Nhạc nền, hiệu ứng và kịch bản nằm trên một màn hình. Bài chuyển mượt, âm lượng đều nhau, không lo bấm nhầm giữa show.</p>
     <div class="acts">
       <a class="btn btn-go js-dl" href="#"><span data-icon="dl"></span>Tải bản dùng thử 30 ngày</a>
       <a class="btn btn-2" href="#bang-gia">Xem bảng giá</a>
     </div>
-    <p class="meta">Windows 10/11 64-bit · Tiếng Việt · Không cần mạng khi chạy show · Đủ tính năng khi dùng thử</p>
+    <p class="meta">Windows 10/11 64-bit · <a href="#tai-mac">MacBook, iMac từ macOS 11</a> · Tiếng Việt · Không cần mạng khi chạy show</p>
     <div class="shot vid">
       <video controls playsinline preload="none" poster="img/video-poster.jpg" width="1920" height="1080" aria-label="Video giới thiệu PTVEventSoundControl, 1 phút 12 giây, có tiếng">
         <source src="video/gioi-thieu.mp4?v=20261227b" type="video/mp4">
@@ -144,6 +156,38 @@
       <div class="feat"><span class="ic"><span data-icon="lyrics"></span></span><h4>Nhạc nền và hiệu ứng tách riêng</h4><p>Hai vùng, mỗi kênh một ngõ ra riêng. Danh sách theo buổi: Buổi sáng, Tiệc tối, Văn nghệ.</p></div>
       <div class="feat"><span class="ic"><span data-icon="screen"></span></span><h4>Ghim nổi trên PowerPoint</h4><p>Làm mờ nền, ghim app trên slide đang trình chiếu. Nút Phát, Dừng, GO vẫn rõ để bấm.</p></div>
       <div class="feat"><span class="ic"><span data-icon="check"></span></span><h4>Khóa khi chạy show</h4><p>Chỉ còn Phát, Dừng và âm lượng. Phiên làm việc tự lưu, mở app là có lại đủ bài.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tai-ve">
+  <div class="wrap">
+    <div class="head">
+      <span class="tape">Tải về</span>
+      <h2>Có bản cho Windows và cho MacBook</h2>
+      <p>Cùng tính năng chạy show, cùng bảng giá, cùng 30 ngày dùng thử. Mỗi key cho một máy.</p>
+    </div>
+    <div class="dls">
+      <div class="dlc" id="tai-windows">
+        <h3>Windows</h3>
+        <p class="req">Windows 10 và 11, bản 64-bit · 78 MB</p>
+        <ol>
+          <li>Tải về, mở tệp <b>PTVEventSoundControl-Setup.exe</b>.</li>
+          <li>Windows báo “đã bảo vệ máy tính của bạn” thì bấm <b>Thông tin thêm</b>, rồi <b>Vẫn chạy</b>.</li>
+          <li>Bấm theo từng bước tới khi xong. Có bản mới, app tự cập nhật bằng một nút.</li>
+        </ol>
+        <a class="btn btn-go js-dl-win" href="#"><span data-icon="dl"></span>Tải cho Windows</a>
+      </div>
+      <div class="dlc" id="tai-mac">
+        <h3>MacBook, iMac, Mac mini</h3>
+        <p class="req">Chip Apple M và chip Intel, từ macOS 11 · 174 MB</p>
+        <ol>
+          <li>Tải về, mở tệp <b>PTVEventSoundControl-Mac.dmg</b>, kéo app vào thư mục <b>Applications</b>.</li>
+          <li>Mở app. Lần đầu Mac báo chưa xác minh được phần mềm: bấm <b>Xong</b> (Done), đừng bấm Chuyển vào Thùng rác.</li>
+          <li>Vào <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b> (Privacy &amp; Security), kéo xuống cuối, bấm <b>Vẫn mở</b> (Open Anyway). Mỗi bản chỉ làm một lần. Có bản mới, app sẽ báo để bạn tải lại ở đây.</li>
+        </ol>
+        <a class="btn btn-go js-dl-mac" href="#"><span data-icon="dl"></span>Tải cho Mac</a>
+      </div>
     </div>
   </div>
 </section>
@@ -208,7 +252,8 @@
     <div>
       <div class="head" style="margin-bottom:28px"><span class="tape">Hỏi đáp</span><h2>Câu hỏi hay gặp</h2></div>
       <details><summary>Laptop màn hình nhỏ có dùng được không?</summary><p>Được. Trên máy 13 đến 15 inch, app tự thu nhỏ giao diện để thấy nhiều bài hơn. Muốn chữ to hay nhỏ hơn thì bấm Ctrl + hoặc Ctrl −. Khung Kịch bản cất lên thanh trên được khi cần thêm chỗ.</p></details>
-      <details><summary>Máy Mac có dùng được không?</summary><p>Chưa. Hiện chỉ chạy trên Windows 10 và 11 bản 64-bit.</p></details>
+      <details><summary>Máy Mac có dùng được không?</summary><p>Được. Một bộ cài chạy cho cả Mac chip Apple M lẫn chip Intel, từ macOS 11 trở lên. Dùng thử 30 ngày, giá và cách mua giống bản Windows. Mỗi key cho một máy, nên dùng cả Windows lẫn Mac thì cần hai key.</p></details>
+      <details><summary>Mac báo không mở được phần mềm?</summary><p>Do phần mềm chưa đăng ký với Apple. Vào Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật, kéo xuống cuối, bấm “Vẫn mở” (Open Anyway) cạnh tên PTVEventSoundControl. Chỉ phải làm một lần cho mỗi bản cài.</p></details>
       <details><summary>Windows báo “đã bảo vệ máy tính của bạn” khi cài?</summary><p>Do phần mềm mới chưa có chữ ký số. Bấm “Thông tin thêm”, rồi “Vẫn chạy”. Bộ cài tải từ đúng link trên trang này là an toàn.</p></details>
       <details><summary>Chạy show có cần Internet không?</summary><p>Không. Dùng thử, kích hoạt key và chạy nhạc đều hoạt động khi không có mạng.</p></details>
       <details><summary>Mã máy là gì, sao key chỉ chạy trên một máy?</summary><p>Mã máy được tạo từ phần cứng của máy bạn. Key ký riêng cho mã đó nên không dùng chung được. Nhờ vậy giá mới thấp thế này.</p></details>
@@ -227,8 +272,8 @@
 </main>
 
 <footer id="foot"></footer>
-<script src="../../assets/apps.js?v=20261228a"></script>
-<script src="../../assets/site.js?v=20261227a"></script>
+<script src="../../assets/apps.js?v=20261229a"></script>
+<script src="../../assets/site.js?v=20261229a"></script>
 <script src="../../assets/analytics.js?v=20261227a"></script>
 </body>
 </html>

@@ -172,9 +172,13 @@
     return p.toString();
   };
 
-  // Máy tính Windows mới chạy được bộ cài; điện thoại / Mac thì nút Tải thành "Gửi link về máy tính"
+  // Nút Tải theo máy khách: Windows tải .exe, Mac tải .dmg (app nào có downloadMac); điện thoại và máy khác thì thành "Gửi link về máy tính"
   const ua = navigator.userAgent;
   const onWindows = /Windows NT/i.test(ua) && !/Windows Phone|Mobile/i.test(ua);
+  // iPad mở web kiểu máy tính cũng tự xưng Macintosh, nhưng có màn hình cảm ứng
+  const onMac = /Macintosh/i.test(ua) && !/Mobile/i.test(ua) && !(navigator.maxTouchPoints > 1);
+  const macUrl = (thisApp && thisApp.downloadMac) || '';
+  const machines = macUrl ? 'máy tính Windows 10/11 hoặc máy Mac' : 'máy tính Windows 10/11';
   const dlApp = thisApp && thisApp.id === 'ptv-studio' ? 'studio' : 'sound';
   // Đếm lượt bấm Tải theo nguồn trên máy chủ mây (chỉ số đếm, không IP, không cookie); link Tải vẫn trỏ thẳng GitHub
   const countDownload = () => {
@@ -192,7 +196,7 @@
     const name = (thisApp && thisApp.name) || 'PTV';
     if (navigator.share) {
       try {
-        await navigator.share({ title: name + ' · dùng thử 30 ngày', text: name + ' chạy trên máy tính Windows 10/11. Mở link này trên máy tính để tải:', url: pageLink() });
+        await navigator.share({ title: name + ' · dùng thử 30 ngày', text: name + ' chạy trên ' + machines + '. Mở link này trên máy tính để tải:', url: pageLink() });
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -202,7 +206,7 @@
       await navigator.clipboard.writeText(pageLink());
       say('Đã chép link. Dán vào Zalo "Cloud của tôi" rồi mở trên máy tính.', 4000);
     } catch (_) {
-      say('Mở trang này trên máy tính Windows để tải: ' + location.hostname + location.pathname, 6000);
+      say('Mở trang này trên ' + machines + ' để tải: ' + location.hostname + location.pathname, 6000);
     }
   }
 
@@ -210,22 +214,39 @@
     const url = (thisApp && thisApp.download) || '';
     a.href = url || SITE.zalo;
     if (!url) return Object.assign(a, { target: '_blank', rel: 'noopener', title: 'Nhắn Zalo để nhận link tải' });
-    if (onWindows) {
+    if (onWindows || (onMac && macUrl)) {
+      if (!onWindows) {
+        a.href = macUrl;
+        if (a.closest('.hero')) a.innerHTML = svg('dl') + 'Tải bản dùng thử cho Mac';
+      }
       a.dataset.dlApp = thisApp.id;
       a.addEventListener('click', countDownload);
       return;
     }
     a.innerHTML = svg('send') + 'Gửi link về máy tính';
-    a.title = 'Phần mềm chạy trên máy tính Windows 10/11';
+    a.title = 'Phần mềm chạy trên ' + machines;
     a.addEventListener('click', sendToComputer);
   });
+  // Mục Tải về: mỗi hệ một nút riêng. Đang ở máy tính thì tải đúng tệp đã bấm (tải hộ máy khác cũng được); điện thoại thì gửi link
+  [['.js-dl-win', thisApp && thisApp.download], ['.js-dl-mac', macUrl]].forEach(([sel, url]) =>
+    $$(sel).forEach((a) => {
+      a.href = url || SITE.zalo;
+      if (onWindows || onMac) {
+        a.dataset.dlApp = thisApp.id;
+        a.addEventListener('click', countDownload);
+      } else {
+        a.innerHTML = svg('send') + 'Gửi link về máy tính';
+        a.addEventListener('click', sendToComputer);
+      }
+    })
+  );
   // Trên điện thoại: dưới nút Tải đầu trang, nói rõ chạy trên máy tính, kèm đường nhận link qua Zalo
-  if (!onWindows && thisApp && thisApp.download)
+  if (!onWindows && !(onMac && macUrl) && thisApp && thisApp.download)
     $$('.hero .acts').forEach((box) => {
       if (!$('.js-dl', box)) return;
       const p = document.createElement('p');
       p.className = 'dl-bridge';
-      p.innerHTML = `Phần mềm chạy trên <b>máy tính Windows 10/11</b>. Đang xem trên điện thoại? Gửi link về máy tính, hoặc <a class="js-zalo" href="${SITE.zalo}" target="_blank" rel="noopener">nhắn Zalo ${SITE.zaloText}</a> để nhận link tải.`;
+      p.innerHTML = `Phần mềm chạy trên <b>${machines}</b>. Đang xem trên điện thoại? Gửi link về máy tính, hoặc <a class="js-zalo" href="${SITE.zalo}" target="_blank" rel="noopener">nhắn Zalo ${SITE.zaloText}</a> để nhận link tải.`;
       box.after(p);
     });
 
